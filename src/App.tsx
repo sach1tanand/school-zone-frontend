@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import { ToastContainer } from './components/Toast';
 import { useToast } from './hooks/useToast';
@@ -10,6 +11,13 @@ import Admin from './pages/Admin';
 
 function App() {
   const { toasts, addToast, removeToast } = useToast();
+
+  // Wake up Render server as soon as app loads
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/health`)
+      .then(() => console.log('API is awake'))
+      .catch(() => console.log('Waking up API...'));
+  }, []);
 
   return (
     <Router>
