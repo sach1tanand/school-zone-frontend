@@ -7,8 +7,8 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 120000, // 120 seconds timeout (handles cold start)
 });
-
 export interface Detection {
   id: string;
   frame: number;
