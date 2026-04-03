@@ -61,7 +61,7 @@ const Home = ({ addToast }: HomeProps) => {
           try {
             const results = await getResults(uploadResponse.video_id);
 
-            if (results.status === 'completed') {
+            if (results.status === 'done') {
               clearInterval(pollInterval);
               setProcessing(false);
               saveRecentAnalysis(uploadResponse.video_id, uploadResponse.filename, location);
